@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="day-mode">
+
+    <div class="lock-screen" id="lockScreen">
+        <div class="surprise-intro-box">
+            <div class="gift-heart-animation">💝</div>
+            <h2>A Little Appreciation For You Love</h2>
+            <p>Ready to see what's inside?</p>
+            <button id="unlockBtn" class="grand-open-btn">Tap to Open Your Surprise </button>
+        </div>
+    </div>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <main class="app-container">
+        <div class="top-controls">
+            <button class="control-btn" id="themeToggle">✨ Change Atmosphere</button>
+        </div>
+
+        <h1 class="title">For Izah</h1>
+        <p class="subtitle" id="hintText">CLICK OUR PHOTO TO OPEN A SECRET LETTER</p>
+
+        <div class="card-container" id="cardContainer">
+            <div class="polaroid-card" id="mainPhotoCard">
+                <div class="photo-frame">
+                    <img src="memory1.jpg" alt="Our Main Memory" class="polaroid-img">
+                </div>
+                <h3 class="card-label">Sweet Of Us 💖</h3>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="photoModal">
+        <div class="modal-box">
+            <button class="close-btn" id="closeBtn">🌸 Close</button>
+            
+            <div class="love-quote-box">
+                <span class="quote-mark">“</span>
+                <p id="quoteDisplay">In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine.</p>
+                <span class="quote-author">— Maya Angelou ✨</span>
+            </div>
+
+            <div class="compliment-section">
+                <p id="complimentText">"Click the button below for a tiny reminder..."</p>
+                <button id="complimentBtn" class="heart-pop-btn">Click Here Baby 💝</button>
+            </div>
+
+            <h2 class="modal-title">A Special Letter For My Love  ✨</h2>
+            
+            <div class="single-envelope-container">
+                <div class="envelope" id="mainEnvelope" onclick="toggleEnvelope(this)">
+                    <div class="flap">
+                        <div class="wax-seal">💖</div>
+                    </div>
+                    <div class="envelope-stamp">✨</div>
+                    <div class="pocket"></div>
+                    
+                    <div class="letter">
+                        <div class="notebook-lines"></div>
+                        <div class="letter-content">
+                            <p class="letter-greeting">To my absolute favorite person... 💖</p>
+                            
+                            <p class="letter-body-text">
+                                Just a little reminder today love of how much you mean to me. Before you came along, life was moving at a normal pace—then you walked in and turned it into a technicolor adventure. Your laugh is, hands down, the best soundtrack I know. When I'm next to you, the rest of the world completely loses its grip
+                            </p>
+                            <p class="letter-body-text">
+                               You are my constant support love, my favorite midnight laugh, and the only place I ever feel truly safe when the world gets overwhelming. Being loved by you is the sweetest thing I’ve ever known. I’ve realized it doesn't matter where our paths take us or what we do next—as long as your hand is in mine, I have everything I need. You are my home
+                            </p>
+                            <p class="letter-body-text">
+                                Every single day with you feels like a gift I didn't know I needed—you make it all so effortless. I hold every secret we share, every inside joke, and every memory we've created so close to my heart. Here is to a lifetime of random trips, unforgettable moments, and all the unwritten chapters in between. I love you mahal more today than yesterday, and even more tomorrow. 🌸💕
+                            </p>
+                            <p class="letter-signature">Forever Yours, <br> ✨ Kyle</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

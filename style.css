@@ -1,0 +1,578 @@
+/* Reset & Base Styles */
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    transition: background 0.5s ease;
+}
+
+/* Day and Night Theme Colors */
+body.day-mode { 
+    background: linear-gradient(135deg, #ffe3ec 0%, #ffb3c6 100%); 
+}
+body.night-mode { 
+    background: linear-gradient(135deg, #1a1235 0%, #0c071e 100%); 
+}
+
+body.night-mode .title { 
+    color: #ff6392; 
+    text-shadow: 0 0 15px rgba(255, 99, 146, 0.6); 
+}
+body.night-mode .polaroid-card, 
+body.night-mode .modal-box {
+    background: #150f2e; 
+    border-color: #251b4f; 
+    color: #ffffff;
+}
+body.night-mode .card-label { 
+    color: #ffffff; 
+}
+
+/* Romantic Surprise Intro Overlay Screen */
+.lock-screen {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe3ec 0%, #ffccd5 100%); 
+    z-index: 9999; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    transition: all 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.lock-screen.hidden { 
+    opacity: 0; 
+    pointer-events: none; 
+    transform: translateY(-100vh); 
+}
+.surprise-intro-box {
+    background: white; 
+    padding: 40px; 
+    border-radius: 24px; 
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(255, 71, 130, 0.15); 
+    border: 4px solid #fff5f7;
+    max-width: 400px;
+    width: 90%;
+}
+.gift-heart-animation {
+    font-size: 4.5rem;
+    margin-bottom: 15px;
+    animation: heartBeat 1.4s infinite ease-in-out;
+}
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+.surprise-intro-box h2 { 
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #ff4782; 
+    margin-bottom: 10px; 
+    font-size: 1.8rem;
+}
+.surprise-intro-box p {
+    color: #a37081;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+.grand-open-btn {
+    background: linear-gradient(135deg, #ff4782 0%, #ff758c 100%); 
+    color: white; 
+    border: none; 
+    padding: 14px 30px;
+    border-radius: 30px; 
+    font-weight: 600; 
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 71, 130, 0.4);
+    transition: all 0.3s ease;
+}
+.grand-open-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 71, 130, 0.55);
+}
+
+/* Background Animated Particles */
+.hearts-bg { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    pointer-events: none; 
+    z-index: 1; 
+}
+.floating-heart { 
+    position: absolute; 
+    font-size: 20px; 
+    animation: floatUp 6s linear infinite; 
+    bottom: -50px; 
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Core App Interface Layout */
+.app-container { 
+    text-align: center; 
+    z-index: 2; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    gap: 20px; 
+}
+.top-controls { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 5px; 
+}
+.control-btn {
+    background: #ffffff; 
+    color: #ff4782; 
+    border: 2px solid #ffb3c6; 
+    padding: 8px 20px;
+    border-radius: 20px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(255, 179, 198, 0.2);
+}
+body.night-mode .control-btn { 
+    background: #251b4f; 
+    color: #ff6392; 
+    border-color: #3d2b7a; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.control-btn:hover { 
+    transform: scale(1.05); 
+}
+
+.title { 
+    font-family: 'Playfair Display', serif; 
+    font-style: italic; 
+    font-size: 5rem; 
+    color: #ff4782; 
+    letter-spacing: -1px;
+}
+.subtitle { 
+    font-size: 0.8rem; 
+    letter-spacing: 2px; 
+    color: #a37081; 
+    font-weight: 600; 
+}
+body.night-mode .subtitle { 
+    color: #8f7fa3; 
+}
+
+/* Polaroid Card Layout */
+.card-container { 
+    width: 340px; 
+    height: 440px; 
+    cursor: pointer; 
+}
+.polaroid-card {
+    width: 100%; 
+    height: 100%; 
+    background: #ffffff; 
+    border-radius: 15px; 
+    padding: 20px; 
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: space-between; 
+    border: 4px solid #fff5f7;
+    box-shadow: 0 15px 35px rgba(255, 143, 177, 0.3); 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+.polaroid-card:hover {
+    box-shadow: 0 20px 45px rgba(255, 71, 130, 0.45);
+    transform: scale(1.03) rotate(-1deg); 
+}
+.photo-frame {
+    width: 100%; 
+    height: 85%; 
+    background: #fff0f3; 
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 179, 198, 0.3);
+}
+body.night-mode .photo-frame { 
+    background: #1e163d; 
+    border-color: #3d2b7a; 
+}
+.polaroid-img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+}
+.card-label { 
+    font-size: 1.4rem; 
+    color: #333333; 
+    font-weight: 600; 
+    margin-top: 5px;
+}
+
+/* --- THE POP-UP MODAL INNER CONTENT GRAPHICS --- */
+.modal-overlay {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh;
+    background: rgba(255, 179, 198, 0.4); 
+    backdrop-filter: blur(8px);
+    z-index: 100; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    opacity: 0; 
+    pointer-events: none; 
+    transition: opacity 0.4s ease;
+}
+.modal-overlay.open { 
+    opacity: 1; 
+    pointer-events: auto; 
+}
+.modal-box {
+    background: #ffffff; 
+    width: 94%; 
+    max-width: 740px; /* Expanded slightly to frame the extra-wide envelope beautifully */
+    max-height: 90vh;
+    border-radius: 24px; 
+    border: 5px solid #fff5f7; 
+    padding: 40px 30px 20px 30px;
+    position: relative; 
+    transform: scale(0.8); 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    overflow-y: auto;
+}
+.modal-overlay.open .modal-box { 
+    transform: scale(1); 
+}
+.close-btn {
+    position: absolute; 
+    top: 15px; 
+    right: 15px; 
+    background: #ff4782; 
+    color: white;
+    border: none; 
+    padding: 6px 14px; 
+    border-radius: 20px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    z-index: 10;
+    transition: transform 0.2s;
+}
+.close-btn:hover { transform: scale(1.05); }
+
+/* Lined Romantic Quote Display Box */
+.love-quote-box {
+    background: #fffafb;
+    border-left: 4px solid #ff4782;
+    padding: 20px 25px;
+    border-radius: 4px 16px 16px 4px;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(255, 71, 130, 0.05);
+}
+body.night-mode .love-quote-box {
+    background: #1e163d;
+    border-left-color: #ff6392;
+}
+.quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: #ffcbd7;
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    line-height: 1;
+}
+#quoteDisplay {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #5c434a;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+body.night-mode #quoteDisplay { color: #d6cbd3; }
+.quote-author {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    color: #ff4782;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* Sweet Compliment Randomizer Panel */
+.compliment-section { 
+    text-align: center; 
+    margin-bottom: 25px; 
+    padding: 15px; 
+    background: #fffbfa; 
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+}
+body.night-mode .compliment-section { background: #1b143a; }
+#complimentText { 
+    font-family: 'Caveat', cursive; 
+    font-size: 1.6rem; 
+    color: #ff4782; 
+    min-height: 42px; 
+}
+.heart-pop-btn {
+    background: linear-gradient(to right, #ff4782, #ff758c); 
+    color: white; 
+    border: none;
+    padding: 10px 22px; 
+    border-radius: 25px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    margin-top: 8px; 
+    box-shadow: 0 4px 10px rgba(255,71,130,0.3);
+    animation: gentleWobble 4s ease-in-out infinite;
+}
+@keyframes gentleWobble {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); box-shadow: 0 6px 20px rgba(255, 71, 130, 0.45); }
+}
+
+.modal-title { 
+    font-family: 'Caveat', cursive; 
+    color: #ff4782; 
+    font-size: 2.6rem; 
+    text-align: center; 
+    margin-bottom: 10px; 
+}
+
+/* --- THE WIDE ENVELOPE SHOWCASE TRACK --- */
+.single-envelope-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; 
+    width: 100%;
+    min-height: 450px; 
+    padding-top: 220px; 
+    padding-bottom: 10px;
+    box-sizing: border-box;
+}
+
+/* FIXED: Made Envelope significantly WIDER and NOT taller (Wider aspect ratio) */
+.envelope {
+    position: relative; 
+    width: 500px; /* Increased from 420px to make it ultra-wide */
+    height: 190px; /* Reduced from 240px to keep it sleek and short */
+    background: #ffccd5;
+    border-bottom-left-radius: 14px; 
+    border-bottom-right-radius: 14px; 
+    cursor: pointer; 
+    box-shadow: 0 12px 35px rgba(255, 71, 130, 0.25);
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+/* Decorative Postage Stamp */
+.envelope-stamp {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    width: 40px;
+    height: 48px;
+    background: #ffb3c6;
+    border: 2px dashed #ffffff;
+    border-radius: 2px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* FIXED: Re-calculated wide triangle flap coverage paths */
+.flap {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    border-left: 250px solid transparent; /* Half of 500px width */
+    border-right: 250px solid transparent; /* Half of 500px width */
+    border-top: 110px solid #ffb3c6; /* Shorter downward plunge point */
+    transform-origin: top; 
+    transition: transform 0.4s ease 0.1s; 
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+}
+
+/* Heart Wax Seal */
+.wax-seal {
+    position: absolute;
+    top: -130px;
+    width: 42px;
+    height: 42px;
+    background: #ff4782;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 5;
+    transition: opacity 0.2s ease 0.1s;
+}
+
+/* FIXED: Re-calculated pocket bounds for the wider frame */
+.pocket {
+    position: absolute; 
+    bottom: 0; 
+    left: 0; 
+    border-left: 250px solid #ffccd5; 
+    border-right: 250px solid #ffccd5;
+    border-bottom: 110px solid #ffccd5; 
+    border-top: 80px solid transparent; 
+    border-radius: 14px; 
+    z-index: 3;
+}
+
+/* FIXED: Wide Letter sheet structure matching the widescreen layout */
+.letter {
+    position: absolute; 
+    bottom: 12px; 
+    left: 15px; 
+    width: 470px; /* Matches the new wide envelope build */
+    height: 165px; 
+    background: #fffdfa;
+    border: 1px solid #eadecc; 
+    border-radius: 10px; 
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.1) 0.2s, 
+                height 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.1) 0.2s;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+    overflow: hidden; 
+}
+
+/* Notebook Lines effect overlay */
+.notebook-lines {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background: linear-gradient(rgba(226, 214, 196, 0.4) 1px, transparent 1px);
+    background-size: 100% 26px; 
+    padding-top: 15px;
+    border-left: 2px solid rgba(255, 71, 130, 0.2); 
+    margin-left: 35px;
+    opacity: 0;
+    transition: opacity 0.4s ease 0.4s;
+}
+
+/* Spacious letter content alignment settings */
+.letter-content {
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 16px; 
+    width: 100%; 
+    height: 100%;
+    padding: 30px 30px 30px 50px; 
+    overflow-y: auto; 
+    box-sizing: border-box;
+    position: relative;
+    z-index: 3;
+    opacity: 0; 
+    transition: opacity 0.3s ease 0s;
+}
+
+.letter-greeting { 
+    font-family: 'Dancing Script', cursive; 
+    font-size: 1.7rem; 
+    color: #4a3321; 
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 5px;
+}
+
+.letter .letter-body-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #5c4433;
+    text-align: left; 
+}
+
+.letter-signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: #4a3321;
+    align-self: flex-end; 
+    text-align: right;
+    margin-top: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* --- INTERACTIVE ACTION OPEN TRANSFORMS --- */
+.envelope.open .flap { 
+    transform: rotateX(180deg); 
+    z-index: 1; 
+}
+.envelope.open .wax-seal {
+    opacity: 0;
+}
+
+/* FIXED: Slides out perfectly into a gorgeous panoramic long letter */
+.envelope.open .letter {
+    transform: translateY(-290px); 
+    z-index: 5; 
+    height: 420px; /* Long unfolding scroll tracking area */
+    box-shadow: 0 25px 50px rgba(255, 71, 130, 0.25);
+}
+
+.envelope.open .letter-content,
+.envelope.open .notebook-lines { 
+    opacity: 1; 
+    transition: opacity 0.4s ease 0.5s; 
+}
+
+/* Scrollbar layout */
+.letter-content::-webkit-scrollbar { width: 5px; }
+.letter-content::-webkit-scrollbar-thumb { background: #eadecc; border-radius: 4px; }
+
+/* Interactive Cursor Glitter Particles */
+.petal-particle { 
+    position: fixed; 
+    pointer-events: none; 
+    z-index: 999; 
+    font-size: 1.5rem; 
+    animation: burstOut 0.8s ease-out forwards; 
+}
+@keyframes burstOut {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--mx), var(--my)) scale(0.3) rotate(360deg); opacity: 0; }
+}
